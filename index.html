@@ -9,7 +9,15 @@ button:active,a:active{transform:scale(.97)}
 .skip{position:fixed;top:-100px;background:white;z-index:10}.skip:focus{top:0}
 header,footer,nav>div,.actions{display:flex;align-items:center;gap:clamp(22px,2.6vw,48px)}
 header,footer{padding:0 var(--pad);font-size:16px}
-header{position:relative;z-index:3;height:88px;border-bottom:1px solid #173b3020;justify-content:space-between}
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--paper);
+    height: 88px;
+    border-bottom: 1px solid #173b3020;
+    justify-content: space-between;
+}
 .logo{font-size:30px;gap:9px;font-weight:670;letter-spacing:-1.6px}
 #menu{display:none}
 .btn{background:var(--ink);color:white;min-height:54px;padding:12px 24px;gap:22px;border-radius:6px;font-size:16px}
@@ -383,7 +391,7 @@ const articles=[
  ['Moving to a new set of books','Choose a cutoff date after a reconciled month. Export the account list, trial balance and open invoices and bills. Keep a readable copy of the old records.','Map each old account to its new destination. Check opening balances and outstanding invoices before switching on automatic imports.','Compare the first bank import with the last few days of the old system. Flag overlapping entries before adding them again.'],
  ['Privacy policy','This local demonstration uses bundled images and fonts and has no analytics or advertising cookies. Use fictional details only.','When opened as a file, drafts stay in memory until reload. On the local server, saving sends the name, email, business, service and notes to a database on this computer. Records older than 24 hours are removed on the next successful new submission. Until then they may remain on disk.','There is no external delivery. The computer owner can remove the preview database. Do not enter bank details, passwords or confidential records.']
 ]
-const dialog=$('dialog'),inside=$('#inside'),drafts={},local=false
+const dialog=$('dialog'),inside=$('#inside'),drafts={},local=location.protocol!=='file:'
 let opener,version=0
 function dismiss(){
  if(!dialog.classList.contains('open'))return
